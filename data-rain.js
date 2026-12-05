@@ -31,7 +31,7 @@
         if (y < -rowHeight || y > height + rowHeight) continue;
         const fade = 1 - tail / channel.rows;
         drawing.globalAlpha = channel.brightness * fade ** 1.85;
-        drawing.fillStyle = tail === 0 ? "#b5e4cb" : "#64ba91";
+        drawing.fillStyle = tail === 0 ? "#e7ff64" : "#8eea38";
         const seed = channel.seed + (step + tail * 7) % channel.code.length;
         const glyph = channel.code[seed % channel.code.length];
         if (glyph === "#") drawing.fillRect(channel.x + 1, Math.round(y) - 3, 6, 6);

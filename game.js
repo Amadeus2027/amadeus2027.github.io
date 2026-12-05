@@ -41,8 +41,7 @@
   };
   const tile = 12;
   const patrolDelay = 510;
-  const ink = "#152a20";
-  const pale = "#e7faeb";
+  const ink = "#190d2a";
   let player;
   let keycard;
   let caught;
@@ -100,40 +99,40 @@
     const x = column * tile;
     const y = row * tile;
     if (cell === "#") {
-      rect("#304e40", x, y, tile, tile);
-      rect("#587765", x, y, tile, 2);
-      rect("#3a5f4e", x, y + 2, 1, 8);
-      rect("#233e32", x, y + 9, tile, 3);
+      rect("#382350", x, y, tile, tile);
+      rect("#8056af", x, y, tile, 2);
+      rect("#5b3a8b", x, y + 2, 1, 8);
+      rect("#241634", x, y + 9, tile, 3);
       if ((row + column) % 2 === 0) {
-        rect("#294335", x + 2, y + 3, 7, 4);
-        rect("#779784", x + 3, y + 6, 2, 1);
+        rect("#2d1c4b", x + 2, y + 3, 7, 4);
+        rect("#ac78df", x + 3, y + 6, 2, 1);
       }
       return;
     }
 
-    rect((row + column) % 2 === 0 ? "#829c8b" : "#8da796", x, y, tile, tile);
-    rect("#688371", x, y + 11, tile, 1);
-    rect("#688371", x + 11, y + 9, 1, 2);
+    rect((row + column) % 2 === 0 ? "#62547d" : "#6d5b88", x, y, tile, tile);
+    rect("#514267", x, y + 11, tile, 1);
+    rect("#514267", x + 11, y + 9, 1, 2);
     if (cell === "E") {
       rect(ink, x + 1, y + 1, 10, 10);
-      rect(keycard ? "#acd9bb" : "#a57254", x + 3, y + 2, 6, 8);
+      rect(keycard ? "#9fff45" : "#925ae6", x + 3, y + 2, 6, 8);
       rect(ink, x + 7, y + 5, 1, 1);
     }
     if (cell === "K" && !keycard) {
       rect(ink, x + 2, y + 4, 8, 5);
-      rect("#f2d296", x + 3, y + 5, 6, 3);
-      rect("#916044", x + 3, y + 5, 2, 3);
+      rect("#f6ff30", x + 3, y + 5, 6, 3);
+      rect("#4c4035", x + 3, y + 5, 2, 3);
     }
   }
 
   function drawGuard({ x, y, dx, dy }) {
     const px = x * tile;
     const py = y * tile;
-    rect("#452d30", px + 4, py + 2, 4, 4);
-    rect("#6a4239", px + 3, py + 6, 6, 3);
-    rect("#452d30", px + 3, py + 9, 2, 2);
-    rect("#452d30", px + 7, py + 9, 2, 2);
-    rect("#f2d296", px + 5 + 2 * dx, py + 4 + 2 * dy, 2, 1);
+    rect("#6a114e", px + 4, py + 2, 4, 4);
+    rect("#ff4abc", px + 3, py + 6, 6, 3);
+    rect("#6a114e", px + 3, py + 9, 2, 2);
+    rect("#6a114e", px + 7, py + 9, 2, 2);
+    rect("#f6ff30", px + 5 + 2 * dx, py + 4 + 2 * dy, 2, 1);
   }
 
   function render() {
@@ -142,19 +141,21 @@
       for (const [x, y] of sightline(guard)) {
         const px = x * tile;
         const py = y * tile;
-        rect("#e9a65d70", px, py, tile, tile);
-        rect("#754d37", px + 3, py + 3, 1, 1);
-        rect("#754d37", px + 8, py + 7, 1, 1);
+        rect("#e828bc90", px, py, tile, tile);
+        rect("#ff98df", px + 3, py + 3, 1, 1);
+        rect("#ff98df", px + 8, py + 7, 1, 1);
       }
       drawGuard(guard);
     }
 
     const [x, y] = player.map(point => point * tile);
-    rect(caught ? "#805035" : ink, x + 4, y + 2, 4, 4);
-    rect(caught ? "#805035" : ink, x + 2, y + 6, 8, 3);
+    rect(ink, x + 3, y + 1, 6, 6);
+    rect(ink, x + 1, y + 5, 10, 5);
+    rect(caught ? "#f42b97" : "#a6ff51", x + 4, y + 2, 4, 4);
+    rect(caught ? "#f42b97" : "#a6ff51", x + 2, y + 6, 8, 3);
     rect(ink, x + 4, y + 9, 2, 2);
     rect(ink, x + 7, y + 9, 2, 2);
-    rect(pale, x + 5, y + 4, 2, 1);
+    rect(ink, x + 5, y + 4, 2, 1);
   }
 
   function stopRepeat() {

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101614">
+  <meta name="description" content="Ye master, AI student and gamer. Home of Quiet Relay, an original pixel stealth game.">
+  <title>Ye master / Quiet Relay</title>
+  <link rel="icon" type="image/webp" href="assets/avatar.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="game.js"></script>
+  <script defer src="data-rain.js"></script>
+</head>
+<body>
+  <div class="site" id="amadeus-home" lang="en">
+    <canvas class="data-rain" id="data-rain" aria-hidden="true"></canvas>
+    <div class="profile-page">
+      <header class="topbar">
+        <div class="identity">
+          <div class="avatar">
+            <img src="assets/avatar.webp" width="96" height="96" alt="">
+          </div>
+          <div class="bio">
+            <h1 id="profile-name">Ye master</h1>
+            <p>AI student and gamer.</p>
+            <a class="github" href="https://github.com/Amadeus2027" target="_blank" rel="noopener" aria-label="GitHub profile for Amadeus2027"><span>@Amadeus2027</span><span class="github-label">GitHub ↗</span></a>
+          </div>
+        </div>
+        <button class="rain-toggle" type="button" id="rain-toggle" hidden>Pause background</button>
+      </header>
+      <main>
+        <section class="console" aria-labelledby="game-title">
+          <div class="console-main">
+            <div class="bezel">
+              <header class="console-header">
+                <h2 id="game-title">Quiet Relay</h2>
+                <span class="power"><span aria-hidden="true"></span>Power</span>
+              </header>
+              <div class="screen">
+                <canvas id="game-screen" width="240" height="144" role="img" aria-label="Pixel map of the relay station"></canvas>
+                <div class="overlay" id="game-overlay">
+                  <div class="overlay-text">
+                    <p id="game-message">Retrieve the keycard. Reach the exit unseen.</p>
+                    <button type="button" id="game-start" disabled>Start mission</button>
+                  </div>
+                </div>
+                <noscript><p class="no-script">Enable JavaScript to play.</p></noscript>
+              </div>
+              <div class="hud" aria-live="polite">
+                <span id="mission-status">Stand by</span>
+                <span id="keycard-status">Keycard: missing</span>
+              </div>
+            </div>
+            <div class="controls">
+              <div class="dpad" role="group" aria-label="Movement controls">
+                <button type="button" data-direction="up" class="up" aria-label="Move up" disabled>▲</button>
+                <button type="button" data-direction="left" class="left" aria-label="Move left" disabled>◀</button>
+                <span class="dpad-center" aria-hidden="true"></span>
+                <button type="button" data-direction="right" class="right" aria-label="Move right" disabled>▶</button>
+                <button type="button" data-direction="down" class="down" aria-label="Move down" disabled>▼</button>
+              </div>
+              <div class="control-guide">
+                <p class="key-guide">Arrow keys / WASD</p>
+                <p class="mission-guide">Avoid the guards' sightlines. The keycard unlocks the exit.</p>
+              </div>
+              <button type="button" id="game-reset" class="reset" disabled>Restart</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
